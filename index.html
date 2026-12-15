@@ -5,42 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بيتي · Bayti</title>
 <meta name="description" content="بيتي: تنظيم أعمال المنزل بين الأسرة والعمالة المنزلية، كلٌّ بلغته.">
+<meta name="theme-color" content="#2b8a74">
+<meta property="og:title" content="بيتي · Bayti">
+<meta property="og:description" content="تنظيم أعمال المنزل بين الأسرة والعمالة المنزلية، كلٌّ بلغته.">
+<meta property="og:image" content="https://baytiapp.github.io/shots/home.jpg">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  // النهاري أو الليلي: اختيار الزائر إن وُجد، وإلا الجهاز
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (t) document.documentElement.dataset.theme = t;
+    if (dark) document.documentElement.dataset.dark = '';
+  })();
+</script>
 </head>
-<body>
+<body class="landing">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36"><span>بيتي</span></a>
+    <nav class="links">
+      <a href="#features">المميزات</a>
+      <a href="#how">كيف يعمل</a>
+      <a href="#langs">اللغات</a>
+    </nav>
+    <button class="mode" type="button" aria-label="الوضع الليلي">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn-sm" href="https://apps.apple.com/app/id6822836300">حمّل التطبيق</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text reveal">
+      <span class="badge"><i></i> متوفر الآن في App Store</span>
+      <h1>بيتك منظّم،<br><em>وكلٌّ بلغته</em></h1>
+      <p class="lead">تطبيق يجمع الأسرة والعمالة المنزلية في مكان واحد: المهام، والتواصل، والمشتريات، والرواتب. تكتب بالعربية، وتقرأ العاملة بلغتها.</p>
+      <div class="cta">
+        <a class="store" href="https://apps.apple.com/app/id6822836300">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          <span><small>حمّله من</small>App Store</span>
+        </a>
+        <span class="soon">قريباً على Google Play</span>
+      </div>
+      <div class="stats">
+        <div><b>١٠</b><span>لغات للعمالة</span></div>
+        <div><b>مجاني</b><span>للعمالة دائماً</span></div>
+        <div><b>٤١</b><span>مهمة جاهزة مترجمة</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <figure class="phone p-back float2"><img src="shots/worker.jpg" alt="شاشة العاملة بلغتها"></figure>
+      <figure class="phone p-front float1"><img src="shots/home.jpg" alt="الشاشة الرئيسية لصاحب البيت"></figure>
+      <div class="bubble b1 float2"><span class="flag">ع</span>خلص الصابون</div>
+      <div class="bubble b2 float1"><span class="flag">TL</span>Ubos na ang sabon</div>
+      <div class="bubble b3 float2"><span class="check">✓</span>تم: تنظيف المطبخ</div>
+    </div>
+  </div>
+</section>
+
 <main>
-  <header>
-    <img class="art" src="welcome.svg" alt="">
-    <h1>بيتي</h1>
-    <p class="lead">تنظيم أعمال المنزل بين الأسرة والعمالة المنزلية، كلٌّ بلغته.</p>
-  </header>
 
-  <div class="grid">
-    <div class="card"><h3>المهام بلغة كل فرد</h3><p class="muted">تختار المهمة بالعربية، فتصل إلى العاملة بلغتها، وتؤكّد إنجازها بضغطة واحدة.</p></div>
-    <div class="card"><h3>جدول اليوم</h3><p class="muted">على هيئة تقويم: المهام والأوقات المتاحة وأوقات الراحة في نظرة واحدة.</p></div>
-    <div class="card"><h3>تواصل دون سوء فهم</h3><p class="muted">عبارات جاهزة تُترجم تلقائياً، ورسائل صوتية وصور توضّح المطلوب.</p></div>
-    <div class="card"><h3>حقوق الطرفين محفوظة</h3><p class="muted">تُسجَّل الرواتب والإجازات ويؤكدها الطرفان، مع سجل PDF يحتفظ به كلٌّ منهما.</p></div>
+<section id="features" class="wrap features">
+  <div class="sec-head reveal">
+    <span class="tag">المميزات</span>
+    <h2>كل ما يحتاجه البيت، في تطبيق واحد</h2>
   </div>
 
-  <div class="card">
-    <h3>مجاني للعمالة دائماً</h3>
-    <p class="muted">English · Tagalog · Bahasa Indonesia · বাংলা</p>
-    <p class="muted">التطبيق يسجّل ويوثّق، ولا يحوّل أموالاً، ولا يتتبّع الموقع.</p>
+  <article class="feature reveal">
+    <div class="feature-text">
+      <div class="ico">📋</div>
+      <h3>مهام اليوم تصل بلغتها</h3>
+      <p>اختر المهمة من مكتبة جاهزة أو اكتبها، وحدّد وقتها وتكرارها. تظهر عند العاملة بلغتها، وتضغط «تم» عند الانتهاء.</p>
+      <ul>
+        <li>جدول يومي على هيئة تقويم، مع أوقات الاستراحة</li>
+        <li>روتين جاهز بلمسة، ومهمة عاجلة تظهر لها أولاً</li>
+        <li>ملخص للأسبوع والشهر</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="shots/tasks.jpg" alt="مهام صاحب البيت" loading="lazy"><figcaption>صاحب البيت</figcaption></figure>
+      <figure class="phone lift"><img src="shots/worker.jpg" alt="مهام العاملة بلغتها" loading="lazy"><figcaption>العاملة</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feature rev reveal">
+    <div class="feature-text">
+      <div class="ico">💬</div>
+      <h3>تواصل دون سوء فهم</h3>
+      <p>عبارات جاهزة تكتبها بالعربية فتقرؤها العاملة بلغتها، وتردّ بلغتها فتصلك بالعربية. ومعها رسائل صوتية وصور، وإعلانات للبيت كله.</p>
+      <div class="translate">
+        <div class="t-row ar">خلص الصابون</div>
+        <div class="t-arrow">↓</div>
+        <div class="t-row en" dir="ltr">Ubos na ang sabon</div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="shots/chat.jpg" alt="محادثة صاحب البيت" loading="lazy"><figcaption>صاحب البيت</figcaption></figure>
+      <figure class="phone lift"><img src="shots/worker-chats.jpg" alt="محادثات العاملة بلغتها" loading="lazy"><figcaption>العاملة</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <div class="feature-text">
+      <div class="ico">🛒</div>
+      <h3>قائمة مشتريات واحدة</h3>
+      <p>يضيف كل فرد ما يحتاجه، وتظهر الأغراض للعاملة بلغتها. تحدّد من يشتريها، ويُحفظ سجل لكل مشوار بتاريخه ومن قام به.</p>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="shots/shop.jpg" alt="قائمة المشتريات بالعربية" loading="lazy"><figcaption>صاحب البيت</figcaption></figure>
+      <figure class="phone lift"><img src="shots/worker-shop.jpg" alt="قائمة المشتريات بلغة العاملة" loading="lazy"><figcaption>العاملة</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feature rev reveal">
+    <div class="feature-text">
+      <div class="ico">💵</div>
+      <h3>رواتب وعهدة يؤكدها الطرفان</h3>
+      <p>سجّل الراتب والسلف والإكراميات، وتؤكد العاملة الاستلام من جوالها. والعهدة للبنزين والمشتريات برصيد واحد بالمعطى والمصروف.</p>
+      <ul>
+        <li>سجل PDF يحتفظ به كل طرف</li>
+        <li>الإجازات ورصيدها وطلباتها</li>
+        <li>يسجّل ويوثّق فقط، ولا يحوّل أموالاً</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="shots/money.jpg" alt="الحسابات عند صاحب البيت" loading="lazy"><figcaption>صاحب البيت</figcaption></figure>
+      <figure class="phone lift"><img src="shots/worker-money.jpg" alt="الراتب والعهدة عند العاملة" loading="lazy"><figcaption>العاملة</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feature reveal">
+    <div class="feature-text">
+      <div class="ico">🔔</div>
+      <h3>لا يفوتك شيء</h3>
+      <p>تنبيه قبل انتهاء الإقامة والجواز، وطلبات الإجازة بزر موافق أو لا، وتأكيدات الاستلام والمصروفات، كلها في الرئيسية.</p>
+    </div>
+    <div class="shots one">
+      <figure class="phone"><img src="shots/alerts.jpg" alt="تنبيهات الرئيسية" loading="lazy"></figure>
+    </div>
+  </article>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">كيف يعمل</span>
+      <h2>ثلاث خطوات وتبدأ</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>١</b><h4>سجّل بيتك</h4><p>بحساب Apple أو Google في ثوانٍ.</p></div>
+      <div class="step reveal"><b>٢</b><h4>أضف العاملة</h4><p>برمز دعوة أو كود QR، وتختار لغتها.</p></div>
+      <div class="step reveal"><b>٣</b><h4>ابدأ يومك</h4><p>أضف المهام، وتابع كل شيء من الرئيسية.</p></div>
+    </div>
   </div>
+</section>
 
-  <hr>
-  <section class="en" lang="en" dir="ltr">
-    <h2>Bayti — home work, organized</h2>
-    <p>Bayti helps families and their domestic workers organize daily work, each in their own language: tasks and a daily schedule, ready-made translated phrases, voice and photos, and a salary and leave record confirmed by both sides. Always free for workers.</p>
-  </section>
+<section id="langs" class="wrap langs reveal">
+  <span class="tag">اللغات</span>
+  <h2>مجاني للعمالة دائماً، بلغتهم</h2>
+  <div class="chips">
+    <span>English</span><span>Tagalog</span><span>Bahasa Indonesia</span><span>বাংলা</span><span>اردو</span>
+    <span>हिन्दी</span><span>नेपाली</span><span>සිංහල</span><span>አማርኛ</span><span>Kiswahili</span>
+  </div>
+  <div class="trust">
+    <div><span class="ti">🛡️</span><b>بلا تتبع</b><p>لا يتتبع الموقع ولا يراقب أحداً.</p></div>
+    <div><span class="ti">📒</span><b>بلا تحويل أموال</b><p>يسجّل ويوثّق، والتحويل من بنكك.</p></div>
+    <div><span class="ti">👨‍👩‍👧</span><b>للأسرة كلها</b><p>كل فرد بصلاحياته وبلغته.</p></div>
+  </div>
+</section>
 
-  <nav>
-    <a href="privacy.html">سياسة الخصوصية · Privacy</a>
-    <a href="mailto:mfabdullahalmani@gmail.com">الدعم · Support</a>
-  </nav>
+<section class="final">
+  <div class="wrap final-in reveal">
+    <img src="icon.png" alt="" width="84" height="84">
+    <h2>جرّب بيتي الآن</h2>
+    <p>يمكنك استكشاف التطبيق قبل التسجيل.</p>
+    <a class="store light" href="https://apps.apple.com/app/id6822836300">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+      <span><small>حمّله من</small>App Store</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap en" lang="en" dir="ltr">
+  <h2>Bayti: home work, organized</h2>
+  <p>Bayti helps families and their domestic workers organize daily work, each in their own language: tasks and a daily schedule, ready-made translated phrases, a shared shopping list, voice and photos, and a salary, float and leave record confirmed by both sides. Always free for workers, in 10 languages.</p>
+</section>
+
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© ٢٠٢٦ بيتي</span>
+    <nav>
+      <a href="privacy.html">سياسة الخصوصية · Privacy</a>
+      <a href="mailto:mfabdullahalmani@gmail.com">الدعم · Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // يظهر كل قسم بحركة لما يوصله التمرير
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelector('.mode').addEventListener('click', function () {
+    var r = document.documentElement, dark = !('dark' in r.dataset);
+    r.dataset.theme = dark ? 'dark' : 'light';
+    if (dark) r.dataset.dark = ''; else delete r.dataset.dark;
+    try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
+  });
+</script>
 </body>
 </html>
